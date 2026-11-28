@@ -1,0 +1,172 @@
+:root{
+  --bg:#000; --fg:#e0e0e0; --muted:#898989; --soft:rgba(255,255,255,.5); --white:#fff;
+  --sans:"Inter",system-ui,sans-serif; --brand:"Satoshi","Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  display:grid;grid-template:60px minmax(0,1fr)/269px minmax(0,1fr);overflow:hidden}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:1px solid var(--white);outline-offset:2px}
+.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.topbar{grid-column:1/-1;display:flex;align-items:flex-start;padding:3px 10px 0 7px}
+.topbar nav{display:flex;flex:0 0 624px}
+.top-item{display:flex;align-items:center;gap:10px;height:54px;padding-left:15px;font:14px var(--brand);letter-spacing:.03em;color:var(--muted)}
+.top-item .icon{margin:0 9.5px;width:22px;height:22px}
+.lib{width:262px}.home{width:210px;color:var(--fg)}.home .icon{fill:currentColor}
+.top-item:hover{color:var(--white)}
+.player{flex:0 1 871px;min-width:0;height:40px;margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px 0 10px;
+  border-radius:16px;background:linear-gradient(#232222,#161515);border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 -2px 4px rgba(255,255,255,.2),0 4px 8px rgba(0,0,0,.25)}
+.track{display:flex;gap:10px;align-items:center;width:258px;flex:0 1 258px;min-width:0}
+.track>div{flex:1;min-width:0}
+.track p{font-size:12px;font-weight:600;color:rgba(255,255,255,.8);white-space:nowrap}
+.track p span,.controls,.extras{color:var(--soft)}
+.progress{display:flex;align-items:center;gap:10px;margin-top:3px;font-size:10px;font-weight:600;color:rgba(255,255,255,.25)}
+.progress i{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.progress b{display:block;width:15%;height:100%;background:var(--soft)}
+.controls,.extras{display:flex;align-items:center}
+.controls{gap:8px}.extras{gap:15px}
+.controls button,.extras button{display:grid;place-items:center;min-width:18px}
+.controls .icon,.extras .icon{width:15px;height:15px}
+.controls .play{width:30px}.controls .play .icon{width:20px;height:20px}
+.solid .icon{fill:currentColor}
+.player button:hover,.account button:hover{color:var(--white)}
+.account{margin-left:auto;padding-left:13px;display:flex;align-items:center;gap:13px;height:54px}
+.account button{width:40px;height:40px;display:grid;place-items:center}
+.art.avatar{width:32px;height:32px;border-radius:50%}
+
+/* sidebar */
+.sidebar{padding:12px 10px 10px 21px;overflow-y:auto;color:var(--muted);font:14px var(--brand);letter-spacing:.03em}
+.sidebar button{display:flex;align-items:center;gap:20px;width:100%;height:40.4px;padding-left:9px;text-align:left;border-radius:10px}
+.sidebar .create{margin-bottom:11px}
+.sidebar li{margin-bottom:11px}
+.sidebar .chev{margin-left:auto;margin-right:9px;color:var(--fg);stroke-width:2.5;width:18px;height:18px}
+.sidebar button:hover{color:var(--white);background:rgba(255,255,255,.06)}
+
+/* main + filter chips (positions follow each Figma frame) */
+main{overflow:auto;padding:0 20px 40px 0;position:relative}
+.chips{display:flex;gap:8px;margin:var(--chip-top,7px) 0 0 var(--chip-left,35px)}
+.chip{padding:7px 14px;background:rgba(255,255,255,.08);font-size:13px;font-weight:500;line-height:16px;color:rgba(255,255,255,.85);cursor:pointer}
+.chip:hover{background:rgba(255,255,255,.18)}
+.tab-input{position:fixed;opacity:0;pointer-events:none}
+.view{display:none}
+#tab-all:checked~main #view-all,#tab-music:checked~main #view-music,#tab-playlists:checked~main #view-playlists,#tab-artists:checked~main #view-artists{display:block}
+#tab-all:checked~main .chip[for=tab-all],#tab-music:checked~main .chip[for=tab-music],#tab-playlists:checked~main .chip[for=tab-playlists],#tab-artists:checked~main .chip[for=tab-artists]{background:var(--white);color:#000}
+#tab-all:focus-visible~main .chip[for=tab-all],#tab-music:focus-visible~main .chip[for=tab-music],#tab-playlists:focus-visible~main .chip[for=tab-playlists],#tab-artists:focus-visible~main .chip[for=tab-artists]{outline:2px solid #6aa8ff;outline-offset:2px}
+#tab-music:checked~main{--chip-top:29px}
+#tab-playlists:checked~main{--chip-top:22px;--chip-left:43px}
+#view-all{margin:25px 0 0 110px}
+#view-music{margin:26px 0 0 120px}
+#view-playlists{margin:47px 0 0 140px}
+#view-artists{margin:47px 0 0 110px}
+.empty{color:var(--muted);font-size:14px}
+
+/* shelves */
+.shelf{max-width:1440px}
+#view-all .shelf+.shelf{margin-top:30px}
+.shelf-head{display:flex;justify-content:space-between;align-items:center;max-width:1212px;height:24px}
+.shelf-head h2{font:700 20px/24px var(--sans);color:var(--white)}
+.shuffle{font-size:12px;font-weight:700;color:var(--soft)}
+.shuffle:hover{color:var(--white)}
+.alt .shelf-head{max-width:1440px;height:40.4px;margin-bottom:15px}
+.alt h2{font:700 20px var(--brand);letter-spacing:.03em;color:var(--fg)}
+.arrows{display:flex;gap:5px}
+.arrows button{width:40.4px;height:40.4px;display:grid;place-items:center;opacity:.5}
+.arrows button:last-child,.arrows button:hover{opacity:1}
+.row{display:flex;gap:11px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.cards .row{gap:8px;margin-left:-10px;padding-top:12px}
+.row>li{flex:none}
+
+.art{display:block;position:relative;overflow:hidden;flex:none;background:linear-gradient(150deg,var(--a),var(--b))}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+strong,small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card{width:169.14px;height:214.14px;padding:10px}
+.card .art{width:149.14px;height:149.14px;border-radius:4px;margin-bottom:10px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.card strong{font-size:13px;font-weight:600;line-height:16px;color:var(--white)}
+.card small{font-size:12px;line-height:15px;height:15px;margin-top:4px;color:var(--soft)}
+.artist{text-align:center}
+.artist .art{border-radius:50%}
+.card:hover,.song:hover{background:rgba(255,255,255,.06);border-radius:6px}
+
+.album,.book,.pod{width:170px;font-family:var(--brand);letter-spacing:.03em}
+.album strong,.book strong,.pod strong{font-weight:400;font-size:14px;color:var(--fg)}
+.album small,.book small,.pod small{font-size:12px;color:var(--muted)}
+.album i{display:block;width:157px;height:7.3px;margin:0 auto 1px;border-radius:7px 7px 0 0;background:var(--tab)}
+.album .art{width:170px;height:170px;border-radius:7.3px}
+.album p{display:flex;justify-content:space-between;margin:5px 0 8px;font-size:14px}
+.album p strong{width:120px;font-weight:500}
+.album p span{color:var(--muted)}
+.book .art{width:170px;height:218.6px;border-radius:10px;margin-bottom:7px}
+.book small{margin-top:8px}
+.pod .art{width:170px;height:170px;border-radius:8px;margin-bottom:6px}
+.pod div{height:67px;padding:10px 0 10px 12px;border-radius:5px;background:rgba(var(--c),.05);box-shadow:inset 4px 0 rgba(var(--c),.6)}
+.pod.episode div{box-shadow:none}
+.pod strong{font-size:15.85px}.pod small{font-size:13.2px;margin-top:8px}
+.pod .mini{width:16px;height:16px;margin-right:8px;vertical-align:-2px}
+
+/* picked for you */
+.picked{margin:79px 0 0 8px}
+.songs{display:grid;grid-template-columns:repeat(4,302px);gap:4px 8px;margin:12px 0 0 -10px}
+.song{display:flex;align-items:center;gap:12px;height:56px;padding:6px 10px}
+.song .art{width:44px;height:44px;border-radius:3px}
+.meta{flex:1;min-width:0}
+.meta strong{font-size:13px;font-weight:600;line-height:16px;color:var(--white)}
+.meta small,.song time{font-size:12px;line-height:15px;color:var(--soft)}
+.meta small{margin-top:2px}
+
+/* smaller windows */
+@media (max-width:1600px){
+  .topbar nav{flex-basis:auto}.lib{width:262px}.home{width:130px}.search{width:150px}
+  .songs{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  #view-all,#view-music,#view-playlists,#view-artists{margin-left:45px}
+  .picked{margin-left:0}
+}
+@media (max-width:1300px){.extras{display:none}.lib{width:200px}.home{width:110px}.search{width:140px}}
+@media (max-width:1000px){
+  body{grid-template-columns:64px minmax(0,1fr)}
+  .sidebar{padding-left:10px}.sidebar span,.sidebar .chev,.top-item span,.account button{display:none}
+  .lib,.home,.search{width:auto;padding-left:5px}.track{flex-basis:160px}.progress time{display:none}
+  .chips,#view-all,#view-music,#view-playlists,#view-artists{margin-left:20px}
+}
+@media (max-width:640px){.track,.account{display:none}.player{margin-left:auto;margin-right:auto}.chips{flex-wrap:wrap}}
+
+/* layout placement */
+body>svg{display:none}
+.topbar{grid-area:1/1/2/3}.sidebar{grid-area:2/1}main{grid-area:2/2;min-width:0}
+@media (min-width:1601px){.song:last-child{grid-column:1}}
+
+/* original Figma icons */
+.icon.fig{stroke:none;fill:none}
+.icon.fig[width="41"]{width:40.4px;height:40.4px;margin:0}
+.controls .icon.fig:not([width="41"]),.extras .icon.fig,.controls .play .icon.fig{width:auto;height:auto}
+.controls .icon.fig[width="17"],.extras .icon.fig[width="17"]{width:17px}
+.controls .icon.fig[width="20"]{width:20px;height:11px}.controls .icon.fig[width="16"]{width:16px;height:18px}.controls .icon.fig[width="15"]{width:15px;height:13px}
+.controls .icon.fig[width="17"]{height:13px}
+.extras .icon.fig[width="16"]{width:16px;height:4px}.extras .icon.fig[width="19"][height="18"]{width:19px;height:18px}.extras .icon.fig[width="19"][height="15"]{width:19px;height:15px}.extras .icon.fig[width="19"][height="17"]{width:19px;height:17px}
+.extras .icon.fig[width="17"][height="17"]{height:17px}.extras .icon.fig[width="17"][height="13"]{height:13px}
+.account{color:var(--muted)}
+.sidebar{padding-top:18px}
+.sidebar button{gap:10px;padding-left:0}
+.sidebar .create{margin-bottom:15px}
+.sidebar .icon.fig.chev{margin-left:auto;color:inherit}
+.sidebar li:last-child .chev{transform:translateY(4.6px)}
+@media (max-width:1000px){.sidebar .chev{display:none}}
+.arrows button{color:#898989}
+.arrows button:last-child{opacity:.5}
+.arrows button:hover{opacity:1}
+@media (min-width:1601px){
+  .sidebar{padding-right:0}
+  .arrows{margin-right:-20px}
+  .controls{position:relative;left:-2px;gap:8px}
+  .extras{gap:0;position:relative;left:-1px}
+  .extras button:nth-child(2){margin-left:16.5px}
+  .extras button:nth-child(3){margin-left:27.5px}
+  .extras button:nth-child(4),.extras button:nth-child(6){margin-left:19.5px}
+  .extras button:nth-child(5){margin-left:33px}
+}
+.pod .icon.fig.mini{width:15.2px;height:12.53px}
+.track .art{width:30px;height:30px;border-radius:4px}
